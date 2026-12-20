@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@700&display=swap">
+</head><body><pre id="out">pending</pre><script>window.onerror=(m,s,l)=>fetch("/save",{method:"POST",body:"err="+encodeURIComponent(m+" @"+l)});window.onunhandledrejection=e=>fetch("/save",{method:"POST",body:"err="+encodeURIComponent(String(e.reason))});
+  const FJP = '"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+  const FD = 'Unbounded, "Arial Black", sans-serif', FB = '"Golos Text", system-ui, sans-serif', FM = '"IBM Plex Mono", monospace';
+  const glowText = (x, txt, px, py, font, fill, glow, blur=18) => { x.font = font; x.fillStyle = fill; x.shadowColor = glow; x.shadowBlur = blur; x.fillText(txt, px, py); x.shadowBlur = 0; };
+  const lin = (x,x0,y0,x1,y1,stops) => { const g = x.createLinearGradient(x0,y0,x1,y1); stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1), s)); return g; };
+  const AD = {
+    synth: (x,w,h)=>{ x.fillStyle = lin(x,0,0,w,h,['#14042a','#4a0a42','#7a0f4f']); x.fillRect(0,0,w,h);
+      for(let r=40;r<260;r+=26){ x.strokeStyle=`rgba(62,242,255,${0.65-r/420})`; x.lineWidth=3; x.beginPath(); x.arc(790,256,r,0,Math.PI*2); x.stroke(); }
+      x.strokeStyle='#ffffff'; x.lineWidth=5; x.beginPath(); x.ellipse(790,256,110,46,0,0,Math.PI*2); x.stroke();
+      x.fillStyle='#3ef2ff'; x.beginPath(); x.arc(790,256,30,0,Math.PI*2); x.fill(); x.fillStyle='#07030f'; x.beginPath(); x.arc(790,256,12,0,Math.PI*2); x.fill();
+      glowText(x,'СИНТЕКС',56,200,`800 104px ${FD}`,'#ffffff','#ff3ea5',24);
+      x.font=`500 34px ${FB}`; x.fillStyle='#ffd1ee'; x.fillText('память, которая не стареет',60,262);
+      x.font=`500 22px ${FM}`; x.fillStyle='#3ef2ff'; x.fillText('ИМПЛАНТЫ НЕЙРОСВЯЗИ · КЛИНИКА 24/7',60,440); },
+    orbit: (x,w,h)=>{ x.fillStyle = lin(x,0,0,0,h,['#020a1e','#06264a','#0c4766']); x.fillRect(0,0,w,h);
+      const g = x.createRadialGradient(820,560,40,820,560,330); g.addColorStop(0,'#ffd08a'); g.addColorStop(.55,'#b0563a'); g.addColorStop(1,'rgba(40,10,40,0)');
+      x.fillStyle=g; x.beginPath(); x.arc(820,560,300,0,Math.PI*2); x.fill();
+      x.strokeStyle='#ffc46b'; x.lineWidth=5; x.beginPath(); x.ellipse(820,520,380,70,-.2,0,Math.PI*2); x.stroke();
+      glowText(x,'ОРБИТА',56,190,`800 118px ${FD}`,'#ffc46b','#ff8a3c',22);
+      x.font=`500 34px ${FB}`; x.fillStyle='#e9f6ff'; x.fillText('рейсы на Кольцо каждые 15 минут',60,252);
+      x.font=`500 22px ${FM}`; x.fillStyle='#8fe9ff'; x.fillText('ТЕРМИНАЛ S-27 · ПОСАДКА ОТКРЫТА',60,450); },
+    nocturne: (x,w,h)=>{ x.fillStyle='#06020c'; x.fillRect(0,0,w,h);
+      for(let i=0;i<64;i++){ const bh = 30 + Math.abs(Math.sin(i*0.55)*Math.cos(i*0.17))*170; x.fillStyle = lin(x,0,h,0,h-200,['#ff3ea5','#3ef2ff']); x.fillRect(16+i*15.7, h-30-bh, 9, bh); }
+      glowText(x,'НОКТЮРН',56,170,`800 120px ${FD}`,'#ffffff','#ff3ea5',28);
+      x.font=`500 34px ${FB}`; x.fillStyle='#3ef2ff'; x.fillText('darkwave радио · 88.3 FM',60,232); },
+    garden: (x,w,h)=>{ x.fillStyle = lin(x,0,0,w,h,['#021710','#063a22','#0b4a2a']); x.fillRect(0,0,w,h);
+      x.strokeStyle='#5dff9e'; x.lineWidth=4;
+      for(let i=0;i<9;i++){ x.save(); x.translate(700+ (i%3)*95, 120+Math.floor(i/3)*120); x.rotate(-.6+i*.25); x.beginPath(); x.ellipse(0,0,70,26,0,0,Math.PI*2); x.stroke(); x.beginPath(); x.moveTo(-70,0); x.lineTo(70,0); x.stroke(); x.restore(); }
+      glowText(x,'КИБЕРСАД',56,190,`800 104px ${FD}`,'#d6ffe3','#2bff86',20);
+      x.font=`500 34px ${FB}`; x.fillStyle='#b8ffcf'; x.fillText('свежая зелень со 140-го этажа',60,252);
+      x.font=`500 22px ${FM}`; x.fillStyle='#5dff9e'; x.fillText('ВЕРТИКАЛЬНЫЕ ФЕРМЫ · СЕКТОР S-14',60,450); },
+    taxi: (x,w,h)=>{ x.fillStyle='#ffbf1f'; x.fillRect(0,0,w,h);
+      x.fillStyle='#14100a'; for(let i=0;i<4;i++){ x.beginPath(); const ox=690+i*80; x.moveTo(ox,150); x.lineTo(ox+50,256); x.lineTo(ox,362); x.lineTo(ox+28,362); x.lineTo(ox+78,256); x.lineTo(ox+28,150); x.fill(); }
+      x.font=`800 128px ${FD}`; x.fillStyle='#14100a'; x.fillText('ВЕКТОР',50,210);
+      x.font=`600 34px ${FB}`; x.fillText('аэротакси · 3 минуты до любой крыши',56,276);
+      x.font=`500 22px ${FM}`; x.fillText('ВЫЗОВ: ТАПНИ ПО НЕБУ',56,450); },
+    neo: (x,w,h)=>{ x.fillStyle = lin(x,0,0,w,0,['#c4002f','#6a0020']); x.fillRect(0,0,w,h);
+      x.fillStyle='rgba(255,255,255,.08)'; for(let i=0;i<h;i+=8) x.fillRect(0,i,w,2);
+      glowText(x,'ネオ・エデン',50,200,`700 120px ${FJP}`,'#ffffff','#ff98b0',20);
+      x.font=`700 64px ${FJP}`; x.fillStyle='#ffd1d9'; x.fillText('未来はここ',56,300);
+      x.font=`500 24px ${FM}`; x.fillStyle='#ffe3ea'; x.fillText('CYBERIUS · БУДУЩЕЕ УЖЕ ЗДЕСЬ',56,450); },
+  };
+  const vstack = (x, chars, cx, y0, step, font, fill, glow) => { x.textAlign='center'; chars.forEach((c,i)=>glowText(x,c,cx,y0+i*step,font,fill,glow,22)); x.textAlign='left'; };
+  const VAD = {
+    ramen: (x,w,h)=>{ x.fillStyle='#a8001a'; x.fillRect(0,0,w,h); x.strokeStyle='#ffd1d1'; x.lineWidth=6; x.strokeRect(10,10,w-20,h-20);
+      vstack(x,['ラ','ー','メ','ン'],w/2,170,170,`700 150px ${FJP}`,'#ffffff','#ff8a8a');
+      x.textAlign='center'; x.font=`800 34px ${FD}`; x.fillStyle='#ffe0a0'; x.fillText('ЛАПША',w/2,900); x.font=`500 26px ${FM}`; x.fillText('24/7',w/2,950); x.textAlign='left'; },
+    dream: (x,w,h)=>{ x.fillStyle = lin(x,0,0,0,h,['#120a3a','#2a0e5a']); x.fillRect(0,0,w,h);
+      vstack(x,['夢'],w/2,250,0,`700 210px ${FJP}`,'#c9b8ff','#9b5bff');
+      vstack(x,['С','О','Н'],w/2,420,90,`800 76px ${FD}`,'#ffffff','#9b5bff');
+      x.textAlign='center'; x.font=`500 26px ${FM}`; x.fillStyle='#c9b8ff'; x.fillText('КАПСУЛЫ',w/2,760); x.fillText('ОТ 2 ЧАСОВ',w/2,800); x.textAlign='left'; },
+    hotel: (x,w,h)=>{ x.fillStyle='#03161f'; x.fillRect(0,0,w,h);
+      vstack(x,['О','Т','Е','Л','Ь'],w/2,170,170,`800 130px ${FD}`,'#3ef2ff','#3ef2ff');
+      x.textAlign='center'; x.font=`500 40px ${FB}`; x.fillStyle='#ffc46b'; x.fillText('★★★★',w/2,990); x.textAlign='left'; },
+    bar: (x,w,h)=>{ x.fillStyle='#1c0016'; x.fillRect(0,0,w,h);
+      vstack(x,['バ','ー'],w/2,190,180,`700 170px ${FJP}`,'#ff3ea5','#ff3ea5');
+      vstack(x,['Б','А','Р'],w/2,560,110,`800 92px ${FD}`,'#ffffff','#ff3ea5');
+      x.textAlign='center'; x.font=`800 60px ${FD}`; x.fillStyle='#ffc46b'; x.fillText('24',w/2,960); x.textAlign='left'; },
+  };
+(async () => {
+  const JP = 'ネオ・エデン未来はここラーメン夢バー';
+  fetch("/save",{method:"POST",body:"err=start"});
+  await Promise.race([new Promise(r=>setTimeout(r,8000)), Promise.all([document.fonts.load('800 30px Unbounded', 'СИНТЕКС'), document.fonts.load('600 30px Unbounded', 'ВЕКТОР'),
+    document.fonts.load('500 22px "IBM Plex Mono"', 'ЛАПША'), document.fonts.load('500 22px "Golos Text"', 'память'),
+    document.fonts.load('600 22px "Golos Text"', 'память'), document.fonts.load('700 40px "Noto Sans JP"', JP)])]);
+  fetch('/save',{method:'POST',body:'err=fonts '+[...document.fonts].filter(f=>f.status==='loaded').length});
+  const res = [];
+  const draw = (name, f, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); res.push(name + '=' + c.toDataURL('image/png')); };
+  Object.entries(AD).forEach(([k, f]) => draw('ad_' + k, f, 1024, 512));
+  Object.entries(VAD).forEach(([k, f]) => draw('vad_' + k, f, 256, 1024));
+  // airship banners (buildAirships)
+  [['cyberius', 'CYBERIUS', 'ЧИСТЫЙ ВОЗДУХ · 24/7', '#ff3ea5', '#3ef2ff'],
+   ['nocturne', 'НОКТЮРН', 'DARKWAVE · 88.3 FM', '#3ef2ff', '#ff3ea5'],
+   ['orbit', 'ОРБИТА', 'РЕЙСЫ НА КОЛЬЦО', '#ffc46b', '#3ef2ff']].forEach(([k, a, b, c1, c2]) => draw('banner_' + k, (x, w, h) => {
+    x.fillStyle = '#0b0418'; x.fillRect(0, 0, w, h);
+    x.textBaseline = 'middle';
+    glowText(x, a, 30, 84, `800 70px ${FD}`, c1, c1, 16);
+    x.font = `500 30px ${FM}`; x.fillStyle = c2; x.fillText(b, 560, 84);
+  }, 1024, 160));
+  // the Archive's orbiting holo panels (landmarks)
+  [['archive', 'АРХИВ', 'память города · S-14', '#3ef2ff'], ['experience', 'ОПЫТ', 'проекты · навыки · путь', '#ff3ea5'],
+   ['data', 'ДАННЫЕ', 'сектор открыт · доступ 1', '#ffc46b']].forEach(([k, title, sub, c]) => draw('panel_' + k, (x, w, h) => {
+    x.fillStyle = '#02060a'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = c; x.lineWidth = 3; x.strokeRect(8, 8, w - 16, h - 16);
+    x.fillStyle = c; x.font = `800 64px ${FD}`; x.fillText(title, 30, 110);
+    x.font = `500 28px ${FB}`; x.fillStyle = '#e8f6ff'; x.fillText(sub, 32, 160);
+    for (let i = 0; i < 12; i++) { x.fillStyle = c; x.globalAlpha = .5; x.fillRect(32 + i * 36, 196, 24, 6 + (i * 37 % 5) * 4); } x.globalAlpha = 1;
+  }, 512, 256));
+  for (const r of res) { const i = r.indexOf('='); await fetch('/save', {method:'POST', body: r.slice(0, i) + '=' + r.slice(i + 1)}); }
+  await fetch('/save', {method:'POST', body:'done=1'});
+})();
+</script></body></html>
